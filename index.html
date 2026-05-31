@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  HARBOR TABLE — Editorial coastal fine-dining.
+  Direction: magazine-like intimacy. Deep navy + warm cream + brass accent, sea-glass hint.
+  Playfair Display (display serif) over Jost (geometric sans). Editorial asymmetry, gapless
+  bento, generous whitespace. Signature moment: scrubbed parallax menu reveal + scale-on-scroll
+  gallery. All motion guarded behind prefers-reduced-motion.
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbor Table — Coastal Fine Dining on the Waterfront</title>
+  <meta name="description" content="Harbor Table is a waterfront coastal dining room serving a seasonal raw bar, line-caught mains, and a considered wine list. Reservations recommended." />
+  <meta property="og:title" content="Harbor Table — Coastal Fine Dining" />
+  <meta property="og:description" content="Seasonal coastal cooking on the harbor. Raw bar, tasting menu, and a quiet room by the water." />
+  <meta property="og:image" content="https://picsum.photos/seed/harbortable-hero/1200/630" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310243B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23C9A24B' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#10243B', deep: '#0B1A2C', soft: '#1B3A5B' },
+            cream: { DEFAULT: '#F5EFE3', warm: '#EDE3CF' },
+            brass: { DEFAULT: '#C9A24B', light: '#D8B96E', deep: '#A6822F' },
+            seaglass: '#9FC2B8',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Jost', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: { kicker: '0.32em' },
+        },
+      },
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F5EFE3; color: #10243B; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #C9A24B; color: #0B1A2C; }
+
+    .kicker { font-family: Jost, sans-serif; text-transform: uppercase; letter-spacing: 0.32em; font-weight: 500; }
+
+    /* Warm, moody photographic treatment for an upscale coastal feel */
+    .img-warm { filter: saturate(1.06) contrast(1.07) brightness(0.96); }
+    .duo-frame { position: relative; overflow: hidden; }
+    .duo-frame::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11,26,44,0.10) 0%, rgba(11,26,44,0.42) 100%),
+        radial-gradient(120% 90% at 30% 10%, rgba(201,162,75,0.18), transparent 55%);
+      mix-blend-mode: multiply; pointer-events: none;
+    }
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(11,26,44,0.55) 0%, rgba(11,26,44,0.30) 38%, rgba(11,26,44,0.80) 100%),
+        radial-gradient(110% 80% at 70% 20%, rgba(201,162,75,0.20), transparent 60%);
+    }
+    .grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.05; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .link-underline { position: relative; }
+    .link-underline::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%;
+      background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.16,1,.3,1);
+    }
+    .link-underline:hover::after, .link-underline:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #C9A24B; outline-offset: 3px; border-radius: 2px;
+    }
+
+    .btn-brass { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s, background-color .3s; }
+    .btn-brass:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(166,130,47,0.7); }
+    .btn-ghost { transition: transform .3s cubic-bezier(.16,1,.3,1), background-color .3s, color .3s, border-color .3s; }
+    .btn-ghost:hover { transform: translateY(-2px); }
+
+    .menu-row { transition: background-color .3s, padding-left .35s cubic-bezier(.16,1,.3,1); }
+    .menu-row:hover { background-color: rgba(201,162,75,0.08); padding-left: 0.75rem; }
+    .menu-dots { border-bottom: 1px dotted rgba(245,239,227,0.35); }
+
+    .gallery-img { will-change: transform; }
+
+    /* Reveal base state — neutralized when motion is reduced */
+    .reveal { opacity: 0; transform: translateY(26px); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .gallery-img { transform: none !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased overflow-x-hidden">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-3 focus:left-3 focus:bg-navy focus:text-cream focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-40 transition-all duration-500">
+    <nav aria-label="Main navigation" class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between gap-6 py-4 md:py-5 border-b border-cream/15 transition-colors duration-500" id="nav-inner">
+        <a href="#top" class="flex items-baseline gap-2 group" aria-label="Harbor Table, home">
+          <span class="font-display text-xl md:text-2xl tracking-tight" id="wordmark">Harbor<span class="text-brass">·</span>Table</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-9 text-sm" id="nav-links">
+          <a href="#experience" class="link-underline">Experience</a>
+          <a href="#story" class="link-underline">The Kitchen</a>
+          <a href="#menu" class="link-underline">Menu</a>
+          <a href="#room" class="link-underline">The Room</a>
+        </div>
+
+        <div class="flex items-center gap-5">
+          <span class="hidden md:flex items-center gap-2 text-xs" id="hours-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Dinner from 5:00pm</span>
+          </span>
+          <a href="#reserve" class="btn-brass inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-brass text-navy-deep text-sm font-medium">
+            Reserve a Table
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ============ HERO ============ -->
+    <section aria-labelledby="hero-heading" class="relative min-h-[100svh] flex items-end grain overflow-hidden">
+      <img src="https://picsum.photos/seed/harbor-pier-dusk/2000/2400" alt="Candlelit dining room overlooking the harbor at dusk" width="2000" height="2400" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover img-warm" id="hero-img" />
+      <div class="absolute inset-0 hero-scrim"></div>
+
+      <div class="relative z-10 mx-auto max-w-[1600px] w-full px-5 sm:px-8 lg:px-12 pb-16 md:pb-24">
+        <div class="max-w-4xl">
+          <p class="kicker text-brass-light text-[11px] sm:text-xs mb-6 reveal" data-hero>On the waterfront · Est. 2014</p>
+          <h1 id="hero-heading" class="font-display text-cream leading-[0.98] reveal" data-hero
+              style="font-size: clamp(2.5rem, 5vw, 5.5rem);">
+            A quiet room, the<br class="hidden sm:block" /> tide, and the day's <span class="italic text-brass-light">best catch.</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-cream/85 text-base md:text-lg font-light leading-relaxed reveal" data-hero>
+            Coastal cooking pulled from cold northern waters and the gardens just up the road. Oysters shucked to order, fish landed that morning, and a wine list built for the sea.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row gap-4 reveal" data-hero>
+            <a href="#reserve" class="btn-brass inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-brass text-navy-deep font-medium text-base">
+              Reserve a Table
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#menu" class="btn-ghost inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full border border-cream/55 text-cream font-medium text-base hover:bg-cream hover:text-navy-deep">
+              View the Menu
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE / BENTO ============ -->
+    <section id="experience" aria-labelledby="exp-heading" class="bg-cream py-24 md:py-40">
+      <div class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-14 md:mb-20">
+          <p class="kicker text-brass-deep text-xs mb-5 reveal" data-rise>The Experience</p>
+          <h2 id="exp-heading" class="font-display text-navy leading-[1.04] reveal" data-rise style="font-size: clamp(2rem, 3.6vw, 3.4rem);">
+            Six rooms, one shoreline, and a kitchen that follows the seasons.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 auto-rows-[210px] sm:auto-rows-[240px] gap-3 sm:gap-4 grid-flow-dense">
+          <!-- The Dining Room (large) -->
+          <article class="col-span-2 row-span-2 duo-frame rounded-2xl group reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-diningroom/1200/1200" alt="Warmly lit dining room with white linens and harbor views" width="1200" height="1200" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 z-[2] p-7 md:p-9 flex flex-col justify-end text-cream">
+              <h3 class="font-display text-2xl md:text-4xl">The Dining Room</h3>
+              <p class="mt-2 max-w-sm text-cream/85 text-sm md:text-base font-light">Forty-two seats facing the water. Candlelight, linen, and the slow rhythm of an evening service.</p>
+            </div>
+          </article>
+
+          <!-- Raw Bar -->
+          <article class="col-span-2 lg:col-span-1 row-span-1 duo-frame rounded-2xl group reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-rawbar/800/600" alt="Iced platter of freshly shucked oysters and clams" width="800" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 z-[2] p-6 flex flex-col justify-end text-cream">
+              <h3 class="font-display text-xl md:text-2xl">The Raw Bar</h3>
+              <p class="mt-1 text-cream/85 text-sm font-light">Shucked to order, all day.</p>
+            </div>
+          </article>
+
+          <!-- Wine List -->
+          <article class="col-span-2 lg:col-span-1 row-span-1 rounded-2xl bg-navy text-cream p-6 md:p-7 flex flex-col justify-between reveal" data-rise>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D8B96E" stroke-width="1.5" aria-hidden="true"><path d="M8 22h8M12 15v7M7 3h10l-1 6a4 4 0 0 1-8 0L7 3Z"/></svg>
+            <div>
+              <h3 class="font-display text-xl md:text-2xl">The Wine List</h3>
+              <p class="mt-1 text-cream/75 text-sm font-light">Coastal whites, low-intervention reds, and a deep bench of grower champagne.</p>
+            </div>
+          </article>
+
+          <!-- Tasting Menu (wide) -->
+          <article class="col-span-2 row-span-1 duo-frame rounded-2xl group reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-tasting/1000/600" alt="Plated seasonal tasting course with herbs and broth" width="1000" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 z-[2] p-6 md:p-7 flex flex-col justify-end text-cream">
+              <h3 class="font-display text-xl md:text-2xl">Seasonal Tasting Menu</h3>
+              <p class="mt-1 max-w-md text-cream/85 text-sm font-light">Seven courses that change with the catch and the harvest. Available Wednesday through Saturday.</p>
+            </div>
+          </article>
+
+          <!-- Private Events -->
+          <article class="col-span-1 row-span-1 rounded-2xl bg-navy-soft text-cream p-6 flex flex-col justify-between reveal" data-rise>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D8B96E" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>
+            <div>
+              <h3 class="font-display text-lg md:text-xl">Private Events</h3>
+              <p class="mt-1 text-cream/75 text-sm font-light">The Captain's Room seats twenty-four.</p>
+            </div>
+          </article>
+
+          <!-- Brunch -->
+          <article class="col-span-1 row-span-1 duo-frame rounded-2xl group reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-brunch/600/600" alt="Weekend brunch spread with crab benedict and citrus" width="600" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 z-[2] p-5 flex flex-col justify-end text-cream">
+              <h3 class="font-display text-lg md:text-xl">Weekend Brunch</h3>
+              <p class="mt-1 text-cream/85 text-xs font-light">Sat &amp; Sun, 10–2.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORY / CHEF ============ -->
+    <section id="story" aria-labelledby="story-heading" class="bg-navy text-cream py-24 md:py-40 grain relative overflow-hidden">
+      <div class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <p class="kicker text-brass-light text-xs mb-6 reveal" data-rise>From the Kitchen</p>
+            <h2 id="story-heading" class="font-display leading-[1.05] reveal" data-rise style="font-size: clamp(2rem, 3.4vw, 3.2rem);">
+              We cook what the boats bring in — and not much else.
+            </h2>
+            <div class="mt-8 space-y-5 text-cream/80 font-light text-base md:text-lg leading-relaxed max-w-xl">
+              <p class="reveal" data-rise>Every morning Chef Mara Ellison meets the day boats at the dock before the ice melts. What looks best decides the menu; the rest of the room bends around it. There is no freezer worth speaking of.</p>
+              <p class="reveal" data-rise>Vegetables come from three farms within an hour's drive. Bread is baked at four. Stocks simmer overnight. It is unhurried, seasonal food made by people who would rather do one thing carefully than ten things at speed.</p>
+            </div>
+            <figure class="mt-10 border-l-2 border-brass pl-5 reveal" data-rise>
+              <blockquote class="font-display italic text-xl md:text-2xl text-cream">"The ocean writes the menu. I just take dictation."</blockquote>
+              <figcaption class="mt-3 kicker text-[11px] text-brass-light">Mara Ellison · Executive Chef</figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="grid grid-cols-5 grid-rows-6 gap-3 sm:gap-4 h-[460px] sm:h-[560px]">
+              <div class="col-span-3 row-span-4 duo-frame rounded-2xl reveal" data-rise>
+                <img src="https://picsum.photos/seed/harbor-chef-portrait/800/1000" alt="Chef Mara Ellison plating in the kitchen pass" width="800" height="1000" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm" />
+              </div>
+              <div class="col-span-2 row-span-3 duo-frame rounded-2xl reveal" data-rise>
+                <img src="https://picsum.photos/seed/harbor-dockboat/600/600" alt="Fishing boats returning to the harbor at first light" width="600" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm" />
+              </div>
+              <div class="col-span-2 row-span-3 duo-frame rounded-2xl reveal" data-rise>
+                <img src="https://picsum.photos/seed/harbor-herbs/600/600" alt="Hands sorting freshly cut coastal herbs" width="600" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm" />
+              </div>
+              <div class="col-span-3 row-span-2 duo-frame rounded-2xl reveal" data-rise>
+                <img src="https://picsum.photos/seed/harbor-oysterhand/800/500" alt="An oyster being shucked over crushed ice" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURE MENU (SCRUBBED PARALLAX) ============ -->
+    <section id="menu" aria-labelledby="menu-heading" class="bg-navy-deep text-cream relative">
+      <div class="relative lg:grid lg:grid-cols-2">
+        <!-- Sticky parallax visual -->
+        <div class="hidden lg:block">
+          <div class="sticky top-0 h-screen duo-frame overflow-hidden">
+            <img id="menu-parallax" src="https://picsum.photos/seed/harbor-menuhero/1200/1700" alt="Overhead view of a coastal seafood feast on a dark table" width="1200" height="1700" loading="lazy" class="absolute inset-0 w-full h-[120%] object-cover img-warm" />
+            <div class="absolute inset-0 z-[2] flex items-end p-12">
+              <div>
+                <p class="kicker text-brass-light text-xs mb-4">The Menu</p>
+                <p class="font-display text-3xl xl:text-4xl max-w-sm leading-tight">Written each afternoon. Printed once. Served until it's gone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu content -->
+        <div class="px-5 sm:px-8 lg:px-14 py-24 md:py-32 lg:py-40">
+          <div class="lg:hidden mb-12">
+            <p class="kicker text-brass-light text-xs mb-4">The Menu</p>
+            <h2 class="font-display text-3xl leading-tight">Written each afternoon. Served until it's gone.</h2>
+          </div>
+          <h2 id="menu-heading" class="sr-only">Dinner Menu</h2>
+
+          <!-- Starters -->
+          <div class="menu-block mb-16">
+            <div class="flex items-baseline justify-between mb-7">
+              <h3 class="font-display text-2xl md:text-3xl text-brass-light">Starters</h3>
+              <span class="kicker text-[10px] text-cream/40">To Begin</span>
+            </div>
+            <ul class="space-y-1">
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Smoked haddock chowder</p><p class="text-sm text-cream/60 font-light">leek, salt cracker, dill oil</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">18</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Hand-dived scallop crudo</p><p class="text-sm text-cream/60 font-light">blood orange, fennel, sea salt</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">24</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Crispy soft-shell crab</p><p class="text-sm text-cream/60 font-light">preserved lemon aioli, sea herbs</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">22</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Raw Bar -->
+          <div class="menu-block mb-16">
+            <div class="flex items-baseline justify-between mb-7">
+              <h3 class="font-display text-2xl md:text-3xl text-brass-light">From the Raw Bar</h3>
+              <span class="kicker text-[10px] text-cream/40">On Ice</span>
+            </div>
+            <ul class="space-y-1">
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Oysters of the day</p><p class="text-sm text-cream/60 font-light">mignonette, lemon · half dozen</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">21</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Cold poached lobster</p><p class="text-sm text-cream/60 font-light">brown butter, charred lemon · half</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">38</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">The Harbor Tower</p><p class="text-sm text-cream/60 font-light">oysters, clams, shrimp, lobster, crab</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">96</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mains -->
+          <div class="menu-block mb-16">
+            <div class="flex items-baseline justify-between mb-7">
+              <h3 class="font-display text-2xl md:text-3xl text-brass-light">Mains</h3>
+              <span class="kicker text-[10px] text-cream/40">Landed Today</span>
+            </div>
+            <ul class="space-y-1">
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Whole grilled day-boat sole</p><p class="text-sm text-cream/60 font-light">brown shrimp, capers, parsley</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">42</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Butter-poached halibut</p><p class="text-sm text-cream/60 font-light">spring peas, smoked roe, chive</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">46</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Saffron seafood stew</p><p class="text-sm text-cream/60 font-light">mussels, monkfish, fennel, rouille</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">39</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Coastal lamb, dry-aged</p><p class="text-sm text-cream/60 font-light">samphire, anchovy, new potato</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">44</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Desserts -->
+          <div class="menu-block">
+            <div class="flex items-baseline justify-between mb-7">
+              <h3 class="font-display text-2xl md:text-3xl text-brass-light">Desserts</h3>
+              <span class="kicker text-[10px] text-cream/40">To Finish</span>
+            </div>
+            <ul class="space-y-1">
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Salted honey tart</p><p class="text-sm text-cream/60 font-light">crème fraîche, sea salt</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">13</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Buttermilk panna cotta</p><p class="text-sm text-cream/60 font-light">macerated berries, lemon thyme</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">12</span>
+              </li>
+              <li class="menu-row rounded py-3 flex items-baseline gap-3">
+                <div class="shrink-0"><p class="text-base md:text-lg">Dark chocolate &amp; sea</p><p class="text-sm text-cream/60 font-light">olive oil, flaked salt, espresso</p></div>
+                <span class="flex-1 menu-dots translate-y-[-4px]"></span>
+                <span class="font-display text-lg tabular-nums">14</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY (SCALE ON SCROLL) ============ -->
+    <section id="room" aria-labelledby="room-heading" class="bg-cream py-24 md:py-40 overflow-hidden">
+      <div class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-14 md:mb-20">
+          <p class="kicker text-brass-deep text-xs mb-5 reveal" data-rise>The Room &amp; The Water</p>
+          <h2 id="room-heading" class="font-display text-navy leading-[1.05] reveal" data-rise style="font-size: clamp(2rem, 3.6vw, 3.4rem);">
+            Floor-to-ceiling glass, brass sconces, and the harbor doing the talking.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+          <figure class="md:col-span-7 duo-frame rounded-2xl h-[300px] md:h-[440px] reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-window-table/1200/800" alt="A window table set for two with the harbor beyond" width="1200" height="800" loading="lazy" class="gallery-img absolute inset-0 w-full h-full object-cover img-warm" />
+          </figure>
+          <figure class="md:col-span-5 duo-frame rounded-2xl h-[300px] md:h-[440px] reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-brass-bar/900/800" alt="The brass-topped bar lit by evening light" width="900" height="800" loading="lazy" class="gallery-img absolute inset-0 w-full h-full object-cover img-warm" />
+          </figure>
+          <figure class="md:col-span-5 duo-frame rounded-2xl h-[300px] md:h-[420px] reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-detail-plate/900/780" alt="Close detail of a plated coastal dish" width="900" height="780" loading="lazy" class="gallery-img absolute inset-0 w-full h-full object-cover img-warm" />
+          </figure>
+          <figure class="md:col-span-7 duo-frame rounded-2xl h-[300px] md:h-[420px] reveal" data-rise>
+            <img src="https://picsum.photos/seed/harbor-sunset-deck/1200/780" alt="The outdoor deck at golden hour over the marina" width="1200" height="780" loading="lazy" class="gallery-img absolute inset-0 w-full h-full object-cover img-warm" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section aria-labelledby="proof-heading" class="bg-navy text-cream py-24 md:py-40 grain relative overflow-hidden">
+      <div class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-14 md:mb-20">
+          <p class="kicker text-brass-light text-xs mb-5 reveal" data-rise>In Good Company</p>
+          <h2 id="proof-heading" class="font-display leading-[1.05] reveal" data-rise style="font-size: clamp(2rem, 3.4vw, 3.2rem);">
+            What the room has been saying.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <figure class="reveal rounded-2xl border border-cream/12 bg-navy-soft/40 p-7 md:p-8 flex flex-col" data-rise>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#C9A24B" aria-hidden="true"><path d="M7.5 4C5 5.5 3.5 8 3.5 11v9h8v-9H7c0-2 1-3.5 3-4.5L7.5 4Zm10 0C15 5.5 13.5 8 13.5 11v9h8v-9H17c0-2 1-3.5 3-4.5L17.5 4Z"/></svg>
+            <blockquote class="mt-5 font-display text-xl md:text-2xl leading-snug text-cream flex-1">"The single best plate of fish I've eaten on this coast. The room knows exactly what it is."</blockquote>
+            <figcaption class="mt-6 kicker text-[11px] text-brass-light">Coastal Table Review · ★★★★★</figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl border border-cream/12 bg-navy-soft/40 p-7 md:p-8 flex flex-col" data-rise>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#C9A24B" aria-hidden="true"><path d="M7.5 4C5 5.5 3.5 8 3.5 11v9h8v-9H7c0-2 1-3.5 3-4.5L7.5 4Zm10 0C15 5.5 13.5 8 13.5 11v9h8v-9H17c0-2 1-3.5 3-4.5L17.5 4Z"/></svg>
+            <blockquote class="mt-5 font-display text-xl md:text-2xl leading-snug text-cream flex-1">"We came for an anniversary and left planning the next one. The tasting menu is quietly extraordinary."</blockquote>
+            <figcaption class="mt-6 kicker text-[11px] text-brass-light">Eleanor Whitcombe · Regular</figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl border border-cream/12 bg-navy-soft/40 p-7 md:p-8 flex flex-col" data-rise>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#C9A24B" aria-hidden="true"><path d="M7.5 4C5 5.5 3.5 8 3.5 11v9h8v-9H7c0-2 1-3.5 3-4.5L7.5 4Zm10 0C15 5.5 13.5 8 13.5 11v9h8v-9H17c0-2 1-3.5 3-4.5L17.5 4Z"/></svg>
+            <blockquote class="mt-5 font-display text-xl md:text-2xl leading-snug text-cream flex-1">"A grower champagne list to get lost in and a raw bar that tastes like the morning tide. Book ahead."</blockquote>
+            <figcaption class="mt-6 kicker text-[11px] text-brass-light">The Maritime Guide · 2025</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-14 flex flex-col sm:flex-row sm:items-center gap-5 text-sm text-cream/70 reveal" data-rise>
+          <span class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8B96E" stroke-width="1.6" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reservations strongly recommended</span>
+          <span class="hidden sm:inline text-cream/25">·</span>
+          <span class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8B96E" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dinner Tue–Sun from 5:00pm · Brunch Sat &amp; Sun 10–2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section id="reserve" aria-labelledby="cta-heading" class="relative py-24 md:py-40 grain overflow-hidden">
+      <img src="https://picsum.photos/seed/harbor-cta-night/2000/1200" alt="" aria-hidden="true" width="2000" height="1200" loading="lazy" class="absolute inset-0 w-full h-full object-cover img-warm" />
+      <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(11,26,44,0.82),rgba(11,26,44,0.92));"></div>
+
+      <div class="relative z-10 mx-auto max-w-[1100px] px-5 sm:px-8 text-center text-cream">
+        <p class="kicker text-brass-light text-xs mb-6 reveal" data-rise>Join Us by the Water</p>
+        <h2 id="cta-heading" class="font-display leading-[1.02] reveal" data-rise style="font-size: clamp(2.2rem, 5vw, 4.5rem);">
+          The tide is in.<br class="hidden sm:block" /> Your table is waiting.
+        </h2>
+        <p class="mt-6 max-w-xl mx-auto text-cream/80 font-light text-base md:text-lg reveal" data-rise>
+          Tables open thirty days out. For parties of seven or more, or the Captain's Room, reach out directly.
+        </p>
+
+        <div class="mt-10 reveal" data-rise>
+          <div class="inline-flex flex-col sm:flex-row items-stretch gap-px rounded-2xl overflow-hidden bg-cream/10 backdrop-blur-sm border border-cream/15 w-full max-w-2xl">
+            <label class="flex-1 px-5 py-3 text-left">
+              <span class="block kicker text-[10px] text-cream/55 mb-1">Date</span>
+              <select class="w-full bg-transparent text-cream text-sm min-h-[28px] focus:outline-none" aria-label="Reservation date">
+                <option class="text-navy">Tonight</option>
+                <option class="text-navy">Tomorrow</option>
+                <option class="text-navy">This weekend</option>
+                <option class="text-navy">Pick a date</option>
+              </select>
+            </label>
+            <label class="flex-1 px-5 py-3 text-left border-t sm:border-t-0 sm:border-l border-cream/15">
+              <span class="block kicker text-[10px] text-cream/55 mb-1">Party</span>
+              <select class="w-full bg-transparent text-cream text-sm min-h-[28px] focus:outline-none" aria-label="Party size">
+                <option class="text-navy">2 guests</option>
+                <option class="text-navy">3 guests</option>
+                <option class="text-navy">4 guests</option>
+                <option class="text-navy">5 guests</option>
+                <option class="text-navy">6 guests</option>
+              </select>
+            </label>
+            <a href="tel:+12075550148" class="btn-brass flex items-center justify-center gap-2 bg-brass text-navy-deep font-medium px-7 py-4 sm:py-0 min-h-[52px]">
+              Find a Table
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="mt-6 text-sm text-cream/60 reveal" data-rise>Or call <a href="tel:+12075550148" class="link-underline text-cream">(207) 555-0148</a> — we answer from noon.</p>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-navy-deep text-cream pt-20 md:pt-28 pb-12">
+      <div class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div class="grid md:grid-cols-12 gap-10 lg:gap-12 border-b border-cream/12 pb-14">
+          <div class="md:col-span-4">
+            <p class="font-display text-2xl">Harbor<span class="text-brass">·</span>Table</p>
+            <p class="mt-4 text-cream/70 font-light text-sm max-w-xs leading-relaxed">Coastal fine dining on the working waterfront. Seasonal, local, and unhurried since 2014.</p>
+            <div class="mt-6 flex items-center gap-4">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Harbor Table on Instagram" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-cream/20 hover:border-brass hover:text-brass transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="mailto:hello@harbortable.com" aria-label="Email Harbor Table" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-cream/20 hover:border-brass hover:text-brass transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3">
+            <h3 class="kicker text-[11px] text-brass-light mb-5">Find Us</h3>
+            <address class="not-italic text-cream/75 font-light text-sm leading-relaxed space-y-1">
+              <p>14 Wharf Lane, Pier Six</p>
+              <p>Stonewater Harbor, ME 04101</p>
+              <p class="pt-2"><a href="tel:+12075550148" class="link-underline">(207) 555-0148</a></p>
+              <p><a href="mailto:hello@harbortable.com" class="link-underline">hello@harbortable.com</a></p>
+            </address>
+          </div>
+
+          <div class="md:col-span-3">
+            <h3 class="kicker text-[11px] text-brass-light mb-5">Hours</h3>
+            <dl class="text-sm text-cream/75 font-light space-y-1.5">
+              <div class="flex justify-between gap-6"><dt>Monday</dt><dd class="text-cream/50">Closed</dd></div>
+              <div class="flex justify-between gap-6"><dt>Tue – Thu</dt><dd>5:00pm – 10:00pm</dd></div>
+              <div class="flex justify-between gap-6"><dt>Fri – Sat</dt><dd>5:00pm – 11:00pm</dd></div>
+              <div class="flex justify-between gap-6"><dt>Sunday</dt><dd>5:00pm – 9:00pm</dd></div>
+              <div class="flex justify-between gap-6 pt-1.5 border-t border-cream/10 mt-1.5"><dt>Brunch Sat–Sun</dt><dd>10:00am – 2:00pm</dd></div>
+            </dl>
+          </div>
+
+          <nav class="md:col-span-2" aria-label="Footer navigation">
+            <h3 class="kicker text-[11px] text-brass-light mb-5">Visit</h3>
+            <ul class="space-y-2.5 text-sm text-cream/75 font-light">
+              <li><a href="#experience" class="link-underline">Experience</a></li>
+              <li><a href="#story" class="link-underline">The Kitchen</a></li>
+              <li><a href="#menu" class="link-underline">Menu</a></li>
+              <li><a href="#reserve" class="link-underline">Reserve</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-cream/45">
+          <p>© 2026 Harbor Table. All rights reserved.</p>
+          <p class="font-light">Reservations recommended · Walk-ins welcomed at the bar</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Nav: solidify on scroll
+      var nav = document.getElementById('site-nav');
+      var navInner = document.getElementById('nav-inner');
+      var wordmark = document.getElementById('wordmark');
+      var navLinks = document.getElementById('nav-links');
+      var hoursHint = document.getElementById('hours-hint');
+
+      function paintNav() {
+        var scrolled = window.scrollY > 40;
+        if (scrolled) {
+          nav.style.backgroundColor = 'rgba(245,239,227,0.92)';
+          nav.style.backdropFilter = 'blur(12px)';
+          nav.classList.add('shadow-[0_8px_30px_-18px_rgba(16,36,59,0.5)]');
+          navInner.classList.remove('border-cream/15'); navInner.classList.add('border-transparent');
+          wordmark.classList.add('text-navy');
+          [navLinks, hoursHint].forEach(function (el) { if (el) el.classList.add('text-navy'); });
+        } else {
+          nav.style.backgroundColor = 'transparent';
+          nav.style.backdropFilter = 'none';
+          nav.classList.remove('shadow-[0_8px_30px_-18px_rgba(16,36,59,0.5)]');
+          navInner.classList.add('border-cream/15'); navInner.classList.remove('border-transparent');
+          wordmark.classList.remove('text-navy'); wordmark.classList.add('text-cream');
+          [navLinks, hoursHint].forEach(function (el) { if (el) el.classList.remove('text-navy'); el && el.classList.add('text-cream'); });
+        }
+      }
+      // start light over dark hero
+      wordmark.classList.add('text-cream');
+      [navLinks, hoursHint].forEach(function (el) { if (el) el.classList.add('text-cream'); });
+      paintNav();
+      window.addEventListener('scroll', paintNav, { passive: true });
+
+      if (reduce || typeof gsap === 'undefined') { return; }
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero stagger
+      gsap.to('[data-hero]', {
+        opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.15,
+      });
+
+      // Section reveals
+      gsap.utils.toArray('[data-rise]').forEach(function (el) {
+        gsap.to(el, {
+          opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%' },
+        });
+      });
+
+      // Hero subtle parallax
+      gsap.to('#hero-img', {
+        yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true },
+      });
+
+      // Signature: scrubbed parallax on the sticky menu image
+      var menuParallax = document.getElementById('menu-parallax');
+      if (menuParallax) {
+        gsap.fromTo(menuParallax, { yPercent: 0 }, {
+          yPercent: -16, ease: 'none',
+          scrollTrigger: { trigger: '#menu', start: 'top top', end: 'bottom bottom', scrub: true },
+        });
+      }
+
+      // Gallery: scale-on-scroll
+      gsap.utils.toArray('.gallery-img').forEach(function (img) {
+        gsap.fromTo(img, { scale: 1.18 }, {
+          scale: 1, ease: 'none',
+          scrollTrigger: { trigger: img.closest('figure'), start: 'top bottom', end: 'top 35%', scrub: true },
+        });
+      });
+    });
+  </script>
+</body>
+</html>
